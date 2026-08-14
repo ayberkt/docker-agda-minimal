@@ -7,7 +7,7 @@ RUN cabal v2-install -foptimize-heavily --install-method=copy --installdir=/usr/
 RUN cp "$(command -v agda)" /agda && \
     strip --strip-unneeded /agda
 
-FROM debian:trixie-slim
+FROM debian:trixie-slim AS runtime
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
