@@ -10,6 +10,6 @@ RUN cp "$(command -v agda)" /agda && \
 FROM debian:trixie-slim
 
 COPY --from=builder /agda /usr/local/bin/agda
-RUN apt-get update && apt-get install -y wget python3
+RUN apt-get update && apt-get install -y wget python3 ghc
 
 ENTRYPOINT ["bash"]
