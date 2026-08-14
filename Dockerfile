@@ -19,11 +19,6 @@ RUN apt-get update && \
         libgmp10 \
         libffi8 \
         libnuma1
-RUN apt-get purge -y \
-        g++-14-aarch64-linux-gnu \
-        cpp-14-aarch64-linux-gnu \
-        libperl5.40
-RUN apt-get clean
 RUN rm -rf /var/lib/apt/lists/*
 
 COPY --from=builder /agda /usr/local/bin/agda
