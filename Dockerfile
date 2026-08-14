@@ -1,6 +1,6 @@
 FROM debian:trixie-slim AS builder
 
-RUN apt-get update && apt-get install -y --no-install-recommends ghc cabal-install build-essential libgmp-dev zlib1g-dev
+RUN apt-get update && apt-get install -y --no-install-recommends ghc cabal-install build-essential libgmp-dev zlib1g-dev libffi8 libgmp10 zlib1g
 RUN cabal update
 RUN cabal v2-install -foptimize-heavily --install-method=copy --installdir=/usr/local/bin --ghc-options="-O" Agda-2.8.0
 
