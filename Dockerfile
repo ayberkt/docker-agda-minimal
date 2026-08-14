@@ -5,7 +5,7 @@ RUN cabal update
 RUN cabal v2-install -foptimize-heavily --install-method=copy --installdir=/usr/local/bin --ghc-options="-O" Agda-2.8.0
 
 RUN cp "$(command -v agda)" /agda && \
-    strip /agda
+    strip --strip-unneeded /agda
 
 FROM debian:trixie-slim
 
@@ -18,8 +18,16 @@ RUN apt-get update && \
         libtinfo6 \
         libgmp10 \
         libffi8 \
-        libnuma1 && \
-    rm -rf /var/lib/apt/lists/*
+        libnuma1
+RUN apt-get purge -y \
+        g++-14-aarch64-linux-gnu \
+        cpp-14-aarch64-linux-gnu \
+        perl \
+        perl-modules-5.40 \
+        libperl5.40
+RUN apt-get autoremove -y --purge
+RUN apt-get clean
+RUN rm -rf /var/lib/apt/lists/*
 
 COPY --from=builder /agda /usr/local/bin/agda
 
