@@ -2,7 +2,7 @@ FROM debian:trixie-slim AS builder
 
 RUN apt-get update && apt-get install -y --no-install-recommends ghc cabal-install build-essential libgmp-dev zlib1g-dev
 RUN cabal update
-RUN cabal v2-install -foptimize-heavily --ghc-options="-O" Agda-2.8.0
+RUN cabal v2-install -foptimize-heavily --install-method=copy --installdir=/usr/local/bin --ghc-options="-O" Agda-2.8.0
 
 RUN cp "$(command -v agda)" /agda && \
     strip /agda
