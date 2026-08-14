@@ -22,10 +22,7 @@ RUN apt-get update && \
 RUN apt-get purge -y \
         g++-14-aarch64-linux-gnu \
         cpp-14-aarch64-linux-gnu \
-        perl \
-        perl-modules-5.40 \
         libperl5.40
-RUN apt-get autoremove -y --purge
 RUN apt-get clean
 RUN rm -rf /var/lib/apt/lists/*
 
