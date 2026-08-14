@@ -9,7 +9,17 @@ RUN cp "$(command -v agda)" /agda && \
 
 FROM debian:trixie-slim
 
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        wget \
+        python3 \
+        zlib1g \
+        libtinfo6 \
+        libgmp10 \
+        libffi8 \
+        libnuma1 && \
+    rm -rf /var/lib/apt/lists/*
+
 COPY --from=builder /agda /usr/local/bin/agda
-RUN apt-get update && apt-get install -y wget python3 ghc
 
 ENTRYPOINT ["bash"]
