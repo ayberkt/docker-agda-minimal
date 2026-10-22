@@ -1,8 +1,9 @@
 FROM debian:trixie-slim AS builder
 
-RUN apt-get update && apt-get install -y --no-install-recommends ghc cabal-install build-essential libgmp-dev zlib1g-dev libffi8 libgmp10 zlib1g
+RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates ghc cabal-install build-essential libgmp-dev zlib1g-dev libffi8 libgmp10 zlib1g
 RUN cabal update
-RUN cabal v2-install -foptimize-heavily --install-method=copy --installdir=/usr/local/bin --ghc-options="-O" Agda-2.8.0
+RUN git clone --depth 1 --branch v2.9.0-rc1 https://github.com/agda/agda.git /build/agda
+RUN cd /build/agda && cabal v2-install -foptimise-heavily --install-method=copy --installdir=/usr/local/bin --ghc-options="-O" exe:agda
 
 RUN cp "$(command -v agda)" /agda && \
     strip --strip-unneeded /agda
